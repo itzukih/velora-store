@@ -1,0 +1,365 @@
+.actions,
+.identity,
+.thumbs,
+.receiptLinks,
+.giftCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.actions {
+  justify-self: end;
+  gap: 12px;
+}
+.actions a,
+.giftDialog .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.actions a {
+  color: var(--ink);
+}
+.narrow {
+  max-width: 680px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.narrow .box {
+  margin: 22px 0;
+}
+.stack,
+.empty {
+  display: grid;
+  gap: 16px;
+}
+.stack > small {
+  text-align: left;
+  margin: 0;
+}
+.stack h2 {
+  margin: 0;
+}
+.stack .amounts {
+  margin: 4px 0 0;
+}
+.stack input {
+  padding: 14px;
+  border: 1px solid #cccdd5;
+  border-radius: 12px;
+}
+.stack label {
+  font-weight: 550;
+}
+.sub {
+  margin-top: 8px;
+}
+.sectionLink {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  justify-content: flex-start;
+  font-weight: 550;
+}
+.sectionLink svg:last-child {
+  margin-left: auto;
+}
+.sectionLink:hover,
+.profileLink:hover {
+  color: var(--blue);
+}
+.avatar,
+.profileOption,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  padding: 12px;
+  background: #eeedff;
+  color: #4e48b8;
+}
+.avatar {
+  flex: none;
+  width: 54px;
+  height: 54px;
+}
+.profileOption {
+  margin: 8px 8px 0 0;
+  padding: 12px 18px;
+  font-size: 14px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.profileOption[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.profileLink,
+.textLink {
+  display: inline-block;
+  font-size: 14px;
+  margin-top: 8px;
+  color: #514bc3;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.profileLink {
+  color: var(--secondary);
+}
+.textLink:hover {
+  text-decoration: underline;
+}
+.empty {
+  justify-items: center;
+  padding: 56px 0;
+}
+.empty .btn,
+.box.center .btn {
+  margin-top: 14px;
+}
+.empty h1 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+.box.center h3 {
+  margin: 12px 0;
+}
+.thumbs img,
+.giftCard img {
+  width: 24%;
+  border-radius: 14px;
+}
+.summaryTitle {
+  flex-wrap: wrap;
+}
+.summaryTitle h1 {
+  font-size: 22px;
+}
+.badge {
+  color: #176046;
+  background: #e8f7ef;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.receiptLinks {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.receiptLinks .textLink {
+  margin: 0;
+  padding: 12px;
+}
+.giftCard {
+  border-block-start: 1px solid var(--line);
+  padding-top: 18px;
+  flex-wrap: wrap;
+}
+.giftCard h2 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.giftCard small {
+  display: block;
+  margin-top: 4px;
+}
+.giftCard .btn {
+  margin-left: auto;
+  width: auto;
+  font-size: 14px;
+  padding: 0 18px;
+  min-height: 44px;
+}
+.giftDialog {
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(410px, 92%);
+  max-height: 92dvh;
+  border-radius: 22px;
+  transform: translateY(8px) scale(0.99);
+  opacity: 0;
+  transition:
+    opacity var(--control-time),
+    transform var(--control-time),
+    display var(--control-time) allow-discrete,
+    overlay var(--control-time) allow-discrete;
+}
+.giftDialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .giftDialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+.giftDialog .icon {
+  background: white;
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.giftDialog img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.giftDialog .stack {
+  padding: 22px;
+  gap: 10px;
+  font-size: 14px;
+}
+.giftDialog code {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 13px;
+  user-select: all;
+  letter-spacing: 0.07em;
+}
+.giftDialog [role="status"] {
+  min-height: 18px;
+  text-align: center;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.live {
+  position: fixed;
+  inset: auto 0 28px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+.live span {
+  background: var(--ink);
+  color: white;
+  border-radius: 28px;
+  padding: 13px 22px;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  box-shadow: 0 6px 25px #1112;
+}
+.detail > img {
+  aspect-ratio: 1.5;
+}
+.art,
+.thumbs img,
+li img,
+.detail > img {
+  background-color: var(--soft);
+}
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast-enter-active,
+  .toast-leave-active {
+    transition:
+      opacity var(--micro-time),
+      transform var(--micro-time);
+  }
+  .toast-enter-from,
+  .toast-leave-to {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .tick svg path {
+    stroke-dasharray: 32;
+    animation: draw var(--content-time) var(--step) ease-out both;
+  }
+  dialog:not(.giftDialog) {
+    transition:
+      transform var(--panel-time) cubic-bezier(0.22, 0.75, 0.22, 1),
+      overlay var(--panel-time) allow-discrete,
+      display var(--panel-time) allow-discrete;
+  }
+  dialog::backdrop {
+    transition:
+      opacity var(--control-time),
+      overlay var(--control-time) allow-discrete,
+      display var(--control-time) allow-discrete;
+    opacity: 0;
+  }
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 32;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .actions {
+    gap: 0;
+  }
+  .actions .icon {
+    width: 36px;
+  }
+  .bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .bar .logo {
+    font-size: 21px;
+  }
+  .bar .logo img {
+    width: 24px;
+  }
+  footer .wrap {
+    gap: 6px;
+    font-size: 11px;
+  }
+  footer .logo {
+    white-space: nowrap;
+    font-size: 15px;
+  }
+  .giftCard .btn {
+    width: 100%;
+  }
+  .giftCard {
+    gap: 12px;
+  }
+  .giftCard img {
+    width: 27%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .giftCard > div {
+    flex: 1;
+  }
+  .giftCard h2 {
+    font-size: 16px;
+  }
+  .summaryTitle h1 {
+    font-size: 18px;
+  }
+  .receiptLinks {
+    gap: 5px;
+  }
+  .receiptLinks .btn {
+    width: 100%;
+  }
+  .narrow .box {
+    margin: 18px 0;
+  }
+  .chips {
+    flex-wrap: wrap;
+  }
+}
